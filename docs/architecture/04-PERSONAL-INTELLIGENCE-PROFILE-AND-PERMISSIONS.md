@@ -1,0 +1,687 @@
+
+# COGNIX AI
+## Personal Intelligence Profile and Permissions Architecture
+
+**Document ID:** COGNIX-ARCH-004
+**Version:** 1.0
+**Status:** Proposed Architecture Baseline
+**Master Blueprint:** Version 2.0
+**Related Documents:**
+- 01-HIGH-LEVEL-ARCHITECTURE.md
+- 02-COMPONENT-ARCHITECTURE.md
+- 03-DATABASE-AND-DATA-MODEL.md
+
+**Last Updated:** December 2026
+
+---
+
+## 1. Purpose
+
+The Personal Intelligence Profile (PIP) is a core capability of COGNIX AI.
+
+Its purpose is to help COGNIX AI provide more relevant, contextual and personalized assistance by using information that users explicitly provide or approve.
+
+The PIP must operate as a shared intelligence resource across the platform while preserving individual user control, privacy and security.
+
+The profile must never become an unrestricted collection of personal information.
+
+### Core Principle
+
+**Personal intelligence belongs to the user. The user controls what COGNIX AI remembers, accesses and uses.**
+
+---
+
+## 2. Objectives
+
+The Personal Intelligence Profile must:
+
+1. Understand user-approved interests and preferences.
+2. Support personalized assistance across different specialist engines.
+3. Help users pursue personal and professional goals.
+4. Support learning and development recommendations.
+5. Remember user-approved important dates and reminders.
+6. Support personalized news and information briefings.
+7. Support relevant recommendations and planning.
+8. Reduce the need for users to repeatedly explain their preferences.
+9. Allow users to inspect and correct stored information.
+10. Allow users to delete information.
+11. Give users control over access and usage permissions.
+12. Protect personal information through privacy-by-design.
+
+---
+
+## 3. Personal Intelligence Profile Categories
+
+### 3.1 Interests
+
+Examples:
+
+- Technology.
+- Science.
+- Education.
+- Business.
+- Research.
+- Sports.
+- Entertainment.
+- Travel.
+- Personal development.
+
+Purpose:
+
+Help the assistant identify topics that may be relevant to the user.
+
+### 3.2 Preferences
+
+Examples:
+
+- Preferred response style.
+- Preferred explanation level.
+- Preferred languages.
+- Preferred content formats.
+- Book preferences.
+- Movie preferences.
+- Travel preferences.
+- Notification preferences.
+
+Purpose:
+
+Improve the relevance and presentation of recommendations and responses.
+
+### 3.3 Skills
+
+Examples:
+
+- Programming skills.
+- Communication skills.
+- Technical skills.
+- Professional capabilities.
+- Self-assessed skill levels.
+
+Purpose:
+
+Support learning recommendations, career guidance and skill development.
+
+Skills must not be presented as verified qualifications unless appropriate evidence is available.
+
+### 3.4 Education
+
+Examples:
+
+- User-approved education background.
+- Learning interests.
+- Current study goals.
+- Preferred learning methods.
+
+Purpose:
+
+Support personalized learning and educational assistance.
+
+### 3.5 Professional Goals
+
+Examples:
+
+- Career development.
+- Job-search objectives.
+- Professional skill development.
+- Business goals.
+- Long-term professional ambitions.
+
+Purpose:
+
+Support career planning and job-related intelligence.
+
+### 3.6 Learning Preferences
+
+Examples:
+
+- Step-by-step explanations.
+- Practical examples.
+- Visual learning.
+- Exercises and quizzes.
+- Learning pace.
+- Preferred subjects.
+
+Purpose:
+
+Adapt learning experiences to user preferences.
+
+### 3.7 Personal Projects and Goals
+
+Examples:
+
+- Active projects.
+- Personal development goals.
+- Creative projects.
+- Research projects.
+- Long-term plans.
+
+Purpose:
+
+Help users organize and make progress on their objectives.
+
+### 3.8 Important Dates
+
+Examples:
+
+- User-approved birthdays.
+- Anniversaries.
+- Events.
+- Deadlines.
+- Important personal dates.
+
+Purpose:
+
+Provide timely reminders when authorized.
+
+### 3.9 Communication Preferences
+
+Examples:
+
+- Preferred tone.
+- Preferred response length.
+- Preferred language.
+- Preferred level of detail.
+- Preferred interaction style.
+
+Purpose:
+
+Make interactions more comfortable and effective.
+
+### 3.10 Routines and Schedules
+
+Examples:
+
+- Study schedules.
+- Work routines.
+- Preferred workout times.
+- Weekly planning preferences.
+- Approved recurring activities.
+
+Purpose:
+
+Support productivity, reminders and planning.
+
+Sensitive information must not be collected merely because it could improve personalization.
+
+---
+
+## 4. Information Source and Trust Classification
+
+COGNIX AI must distinguish where information comes from.
+
+### Source categories
+
+1. User provided.
+2. User explicitly confirmed.
+3. Imported from a user-authorized integration.
+4. AI-generated suggestion.
+5. Inferred from interaction patterns.
+
+### Trust classification
+
+| Classification | Meaning |
+|---|---|
+| User Confirmed | Explicitly confirmed by the user |
+| User Provided | Directly supplied by the user |
+| Imported | Retrieved through an authorized source |
+| Suggested | Generated by AI but not confirmed |
+| Inferred | Estimated from available interaction context |
+| Expired | No longer considered current |
+| Deleted | Removed according to the deletion workflow |
+
+An AI inference must never silently become a user-confirmed fact.
+
+Users must be able to inspect the source and status of profile information.
+
+---
+
+## 5. Profile Information Lifecycle
+
+Every profile item must follow a controlled lifecycle.
+
+### Stage 1 — Collection
+
+Information is provided by the user or received through an explicitly authorized source.
+
+### Stage 2 — Classification
+
+The system identifies:
+
+- Information category.
+- Source.
+- Purpose.
+- Sensitivity.
+- Confirmation status.
+- Applicable permissions.
+
+### Stage 3 — Consent and Approval
+
+Where required, the user must approve storage or use.
+
+Sensitive information requires appropriate consent and safeguards.
+
+### Stage 4 — Storage
+
+Approved information is stored in the user's protected profile.
+
+### Stage 5 — Authorized Retrieval
+
+An application component or specialist engine requests only the information required for its task.
+
+### Stage 6 — User Review
+
+The user can inspect, correct or challenge the information.
+
+### Stage 7 — Retention or Deletion
+
+Information is retained only as justified by its purpose and applicable retention settings.
+
+Users must have appropriate deletion controls.
+
+---
+
+## 6. Personal Intelligence Profile Data Structure
+
+Initial logical structure:
+
+```text
+users/{uid}/intelligenceProfile/
+│
+├── interests
+├── preferences
+├── skills
+├── education
+├── professionalGoals
+├── learningPreferences
+├── personalProjects
+├── importantDates
+├── communicationPreferences
+└── routines
+```
+
+This structure is based on the database architecture in Document 03.
+
+### Example profile item
+
+```json
+{
+  "id": "profile-item-001",
+  "category": "interest",
+  "value": "Artificial Intelligence",
+  "source": "user_provided",
+  "trustStatus": "user_confirmed",
+  "purpose": [
+    "personalized_news",
+    "learning_recommendations"
+  ],
+  "status": "active",
+  "createdAt": "SERVER_TIMESTAMP",
+  "updatedAt": "SERVER_TIMESTAMP",
+  "schemaVersion": 1
+}
+```
+
+This is a logical example. Actual implementation schemas must be validated and refined before database deployment.
+
+---
+
+## 7. User Control Center
+
+COGNIX AI must provide a dedicated Personal Intelligence and Privacy Control Center.
+
+Users must be able to:
+
+### View
+
+- View stored profile information.
+- View its source.
+- View confirmation status.
+- Understand how information is used.
+
+### Edit
+
+- Correct inaccurate information.
+- Update preferences.
+- Update goals.
+- Change dates and schedules.
+
+### Delete
+
+- Delete individual profile items.
+- Delete entire profile sections.
+- Request complete profile deletion.
+- Understand applicable retention limitations.
+
+### Control
+
+- Enable or disable profile-based personalization.
+- Control individual categories.
+- Manage access permissions.
+- Manage connected integrations.
+- Review authorized uses.
+
+These controls must be accessible without requiring technical knowledge.
+
+---
+
+## 8. Specialist Engine Access Control
+
+Not every specialist engine needs access to the entire profile.
+
+Access must be purpose-based and limited to the minimum necessary information.
+
+Examples:
+
+| Specialist Engine | Potentially Relevant Information |
+|---|---|
+| Conversation Engine | Communication preferences |
+| Learning Engine | Learning preferences and goals |
+| Career Engine | Approved skills and career goals |
+| News Engine | Approved news interests |
+| Travel Engine | Approved travel preferences and budget |
+| Entertainment Engine | Approved movie preferences |
+| Productivity Engine | Approved routines and goals |
+| Reminder Engine | Approved dates and schedules |
+
+These are possible access relationships, not automatic permissions.
+
+The system must verify authorization before each protected access.
+
+---
+
+## 9. Permission Architecture
+
+Permissions must define:
+
+- Who is requesting information.
+- Which information is requested.
+- Why it is needed.
+- Whether the user has authorized that purpose.
+- Whether the request is still permitted.
+- Whether the action requires additional approval.
+
+### Permission categories
+
+1. Profile read access.
+2. Profile write access.
+3. Profile correction access.
+4. Profile deletion access.
+5. Integration access.
+6. Notification access.
+7. Automation access.
+8. Sensitive action approval.
+
+Permission checks must occur in trusted backend services.
+
+A model-generated instruction must never grant itself permission.
+
+---
+
+## 10. Consent Management
+
+Users must receive understandable explanations before granting permissions.
+
+Consent must be:
+
+- Specific.
+- Informed.
+- Purpose-based.
+- Revocable.
+- Recorded appropriately.
+
+Examples:
+
+- Allow access to calendar information.
+- Allow personalized news notifications.
+- Allow profile-based recommendations.
+- Allow an approved external integration.
+- Allow a recurring automation.
+
+Withdrawing consent must prevent future access for the withdrawn purpose, subject to applicable legal and technical retention requirements.
+
+---
+
+## 11. Privacy and Sensitive Information
+
+COGNIX AI must follow data minimization.
+
+Rules:
+
+1. Do not collect unnecessary personal information.
+2. Do not assume sensitive personal attributes.
+3. Do not infer sensitive facts and store them as confirmed information.
+4. Protect sensitive information with additional safeguards.
+5. Do not expose profile information to unrelated specialist engines.
+6. Do not use information for unrelated purposes without appropriate permission.
+7. Provide clear retention and deletion controls.
+8. Avoid including unnecessary personal information in AI model requests.
+9. Protect external integration credentials.
+10. Never expose private user data to other users.
+
+Privacy requirements must be reviewed before introducing new profile categories or integrations.
+
+---
+
+## 12. Memory and Conversation Separation
+
+COGNIX AI must distinguish between:
+
+### Conversation History
+
+Records of previous interactions.
+
+### Personal Intelligence Profile
+
+Information deliberately retained or approved for personalization.
+
+### Knowledge Collections
+
+Documents, research and references saved by the user.
+
+These three information types must remain logically distinct.
+
+A conversation message must not automatically become a permanent personal profile item.
+
+An AI-generated conclusion must not automatically become verified knowledge.
+
+Users must understand what is stored and where.
+
+---
+
+## 13. Personal Intelligence and the Eight Life Capabilities
+
+The profile will support the following planned capabilities:
+
+### 13.1 Job Discovery
+
+Use approved career interests, skills and professional goals to identify relevant opportunities.
+
+### 13.2 Industry Intelligence
+
+Track approved industries and provide periodic explanations of changes.
+
+### 13.3 Book Recommendations
+
+Recommend books based on user-approved interests and preferences.
+
+### 13.4 Birthday and Important Date Reminders
+
+Remember approved dates and provide advance reminders.
+
+### 13.5 Personalized News
+
+Prepare daily or weekly information based on selected topics.
+
+### 13.6 Movie Recommendations
+
+Recommend movies based on approved entertainment preferences.
+
+### 13.7 Workout Planning
+
+Use voluntarily supplied goals, schedule and fitness preferences to prepare suitable plans.
+
+### 13.8 Holiday and Travel Planning
+
+Use approved travel interests, preferences, available schedule and budget to create recommendations.
+
+These capabilities must request only the information necessary for their specific tasks.
+
+Health-related information and other sensitive details require appropriate additional privacy protections.
+
+---
+
+## 14. Profile Update and Conflict Resolution
+
+When new information conflicts with existing information:
+
+1. Identify the conflicting records.
+2. Compare their sources and timestamps.
+3. Avoid silently overwriting user-confirmed information.
+4. Ask the user to resolve important conflicts.
+5. Preserve appropriate history where justified.
+6. Update the profile after authorization.
+
+User corrections must take precedence over unconfirmed AI inferences.
+
+---
+
+## 15. Retention and Deletion
+
+The system must support:
+
+- Individual item deletion.
+- Category deletion.
+- Complete profile deletion.
+- Appropriate export.
+- Retention preferences where supported.
+- Consent withdrawal.
+- Deletion of related cached or derived data where applicable.
+
+Deletion workflows must identify all relevant copies and dependencies.
+
+Any legally required retention must be explained clearly to the user.
+
+---
+
+## 16. Security Requirements
+
+The PIP implementation must include:
+
+- Authentication checks.
+- Backend authorization.
+- User-level data isolation.
+- Purpose-based access.
+- Input validation.
+- Secure storage.
+- Secure API communication.
+- Audit logging for important operations.
+- Protection against unauthorized profile access.
+- Tests for permission bypass attempts.
+
+Firestore Security Rules alone must not replace backend authorization for privileged operations.
+
+---
+
+## 17. User Experience Requirements
+
+The Personal Intelligence Control Center should provide:
+
+- Clear category organization.
+- Search and filtering.
+- Simple editing.
+- Source and confirmation labels.
+- Permission management.
+- Consent history.
+- Deletion controls.
+- Personalization settings.
+- Easy-to-understand privacy explanations.
+
+The design must work on both mobile and web.
+
+---
+
+## 18. Testing Requirements
+
+Required tests include:
+
+1. User isolation.
+2. Unauthorized profile access.
+3. Unauthorized profile modification.
+4. Unauthorized deletion.
+5. Consent withdrawal.
+6. Access revocation.
+7. Profile correction.
+8. Conflicting information.
+9. Sensitive information handling.
+10. Specialist engine access restrictions.
+11. Data deletion across dependent services.
+12. Profile export and recovery where supported.
+
+---
+
+## 19. Implementation Strategy
+
+### Phase 1 — Profile Foundation
+
+- Define schemas.
+- Define categories.
+- Implement secure storage.
+- Implement basic profile retrieval.
+
+### Phase 2 — User Controls
+
+- Profile dashboard.
+- View and edit controls.
+- Correction and deletion.
+- Privacy preferences.
+
+### Phase 3 — Permission Framework
+
+- Purpose-based permissions.
+- Specialist engine access control.
+- Consent management.
+- Audit records.
+
+### Phase 4 — Personalization
+
+- Integrate profile context with the unified assistant.
+- Introduce approved specialist engine access.
+- Support personalized recommendations.
+
+### Phase 5 — Proactive Intelligence
+
+- Integrate approved goals and interests.
+- Support reminders and briefings.
+- Add controlled monitoring and notifications.
+
+Every phase requires testing before expansion.
+
+---
+
+## 20. Implementation Status
+
+This document defines the intended Personal Intelligence Profile architecture.
+
+It does not mean that profile storage, consent management, permissions, personalization or privacy controls have already been implemented.
+
+All capabilities must be developed and verified independently.
+
+---
+
+## 21. Next Architecture Documents
+
+1. Specialist Engine Interface Contracts.
+2. Intelligence Orchestrator Workflow Specification.
+3. Security, Privacy and Authorization Architecture.
+4. Autonomy and Automation Safety Specification.
+5. Development Roadmap and Implementation Backlog.
+
+---
+
+**Document Owner:** COGNIX AI Project
+**Document ID:** COGNIX-ARCH-004
+**Architecture Baseline:** Master Blueprint v2.0
+
+**Guiding Principle:** One Platform. Multiple Intelligences. Infinite Possibilities.
+
+**Personal Intelligence Principle:** The platform learns with the user's permission, works within the user's permissions, and remains under the user's control.

@@ -281,7 +281,7 @@ export default function Home() {
               fontSize: 13,
             }}
           >
-            Hello! I'm COGNIX AI. What would you like to explore today?
+            Hello! I&apos;m COGNIX AI. What would you like to explore today?
           </div>
 
           <div
@@ -393,9 +393,9 @@ export default function Home() {
           textAlign: "center",
         }}
       >
-        <h2 style={{ fontSize: 21, marginBottom: 10 }}>Build today's capabilities.</h2>
+        <h2 style={{ fontSize: 21, marginBottom: 10 }}>Build today&apos;s capabilities.</h2>
         <p style={{ color: colors.accent, fontSize: 14, fontWeight: 600 }}>
-          Without limiting tomorrow's possibilities.
+          Without limiting tomorrow&apos;s possibilities.
         </p>
         <p style={{ color: colors.muted, fontSize: 11, marginTop: 35 }}>
           © 2026 COGNIX AI. An evolving intelligence ecosystem.
